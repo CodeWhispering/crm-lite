@@ -2,7 +2,7 @@
 
 # Gerenciador de clientes (CRM simples)
 
-[![Testes](https://github.com/NullVulp/crm-lite/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/crm-lite/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/crm-lite/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/crm-lite/actions/workflows/testes.yml)
 
 Um CRM enxuto para pequenas empresas e freelancers. Ele junta os **contatos**, o **funil de vendas** em colunas com cards que se arrastam, o histórico de **ligações, e-mails e reuniões**, as **tarefas** do dia e um **relatório de conversão** que mostra de onde vêm os negócios e por que eles se perdem.
 
