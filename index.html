@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CRM simples: contatos, funil de vendas arrastável, atividades, tarefas e relatório de conversão." />
+    <meta name="theme-color" content="#f6f5fb" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Gerenciador de clientes</title>
+  </head>
+  <body data-state="carregando">
+    <header class="top">
+      <div class="brand"><img src="/favicon.svg" alt="" width="30" height="30" /><h1>Gerenciador de clientes</h1></div>
+      <nav class="tabs" role="tablist" aria-label="Seções">
+        <button role="tab" id="tab-funil" aria-controls="p-funil" aria-selected="true">Funil</button>
+        <button role="tab" id="tab-contatos" aria-controls="p-contatos" aria-selected="false">Contatos</button>
+        <button role="tab" id="tab-tarefas" aria-controls="p-tarefas" aria-selected="false">Tarefas <span class="pill" id="task-count" hidden></span></button>
+        <button role="tab" id="tab-relatorio" aria-controls="p-relatorio" aria-selected="false">Relatório</button>
+      </nav>
+    </header>
+    <form class="keybar" id="keybar" hidden>
+      <label>Chave de acesso <input type="password" id="key" autocomplete="current-password" required /></label>
+      <button class="btn">Entrar</button>
+      <span id="key-msg"></span>
+    </form>
+
+    <main>
+      <section class="panel" id="p-funil" role="tabpanel" aria-labelledby="tab-funil">
+        <div class="bar">
+          <div class="sums" id="sums"></div>
+          <select id="owner" aria-label="Responsável"><option value="">Todos os responsáveis</option></select>
+          <button type="button" class="btn" id="new-deal">+ Oportunidade</button>
+        </div>
+        <p class="hint">Arraste os cards entre as etapas (ou abra o card e escolha a etapa). Cards com <span class="flag flag--stale">parado</span> estão sem atividade há muito tempo.</p>
+        <div class="board" id="board"></div>
+      </section>
+
+      <section class="panel" id="p-contatos" role="tabpanel" aria-labelledby="tab-contatos" hidden>
+        <div class="bar">
+          <input type="search" id="cq" placeholder="Buscar por nome, empresa, e-mail, telefone ou etiqueta" aria-label="Buscar contatos" />
+          <select id="ctag" aria-label="Etiqueta"><option value="">Todas as etiquetas</option></select>
+          <label class="btn btn--ghost upload">Importar CSV<input type="file" id="import" accept=".csv,text/csv" class="sr-only" /></label>
+          <button type="button" class="btn btn--ghost" id="export">Exportar CSV</button>
+          <button type="button" class="btn" id="new-contact">+ Contato</button>
+        </div>
+        <div class="scroll"><table class="tbl" id="contacts"></table></div>
+      </section>
+
+      <section class="panel" id="p-tarefas" role="tabpanel" aria-labelledby="tab-tarefas" hidden>
+        <div class="tasks" id="tasks"></div>
+      </section>
+
+      <section class="panel" id="p-relatorio" role="tabpanel" aria-labelledby="tab-relatorio" hidden>
+        <div class="bar">
+          <label>Período
+            <select id="period"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="180">6 meses</option><option value="365">12 meses</option></select>
+          </label>
+        </div>
+        <div id="report"></div>
+      </section>
+    </main>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="d-title">
+      <div class="drawer__head"><h2 id="d-title"></h2><button type="button" class="icon" id="d-close" aria-label="Fechar">×</button></div>
+      <div class="drawer__body" id="d-body"></div>
+    </aside>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
